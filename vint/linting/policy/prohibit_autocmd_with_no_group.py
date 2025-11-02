@@ -25,6 +25,12 @@ class ProhibitAutocmdWithNoGroup(AbstractPolicy):
         autocmd family should be called with any groups.
         """
 
+        # https://github.com/Vimjas/vint/issues/359
+        path_obj = lint_context.get("path")
+        if path_obj and getattr(path_obj, "parts", None):
+            if "ftdetect" in path_obj.parts:
+                return True
+
         # noed.ea.cmd is empty when line jump command such as 1
         cmd_name = node['ea']['cmd'].get('name', None)
 
