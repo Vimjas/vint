@@ -1,7 +1,6 @@
 import sys
 from argparse import ArgumentParser
 from pathlib import PosixPath
-import pkg_resources
 import logging
 
 from vint.linting.linter import Linter
@@ -15,6 +14,32 @@ from vint.linting.policy_set import PolicySet
 from vint.linting.formatter.formatter import Formatter
 from vint.linting.formatter.json_formatter import JSONFormatter
 from vint.linting.formatter.statistic_formatter import StatisticFormatter
+
+
+def _get_distribution_version(package_name):
+    try:
+        from importlib.metadata import PackageNotFoundError
+        from importlib.metadata import version as get_version
+    except ImportError:
+        return _get_distribution_version_from_pkg_resources(package_name)
+
+    try:
+        return get_version(package_name)
+    except PackageNotFoundError:
+        return None
+
+
+def _get_distribution_version_from_pkg_resources(package_name):
+    try:
+        import pkg_resources
+    except ImportError:
+        return None
+
+    try:
+        return pkg_resources.require(package_name)[0].version
+    except pkg_resources.DistributionNotFound:
+        return None
+
 
 class CLI(object):
     def start(self):
@@ -150,11 +175,10 @@ class CLI(object):
 
 
     def _get_version(self):
-        # In unit tests, pkg_resources cannot find vim-vint.
+        # In unit tests, package metadata may not be installed.
         # So, I decided to return dummy version
-        try:
-            version = pkg_resources.require('vim-vint')[0].version
-        except pkg_resources.DistributionNotFound:
+        version = _get_distribution_version('vim-vint')
+        if version is None:
             version = 'test_mode'
 
         return version
