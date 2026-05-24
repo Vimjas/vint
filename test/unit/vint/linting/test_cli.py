@@ -61,5 +61,21 @@ class TestCLI(unittest.TestCase):
         argv = ['bin/vint', '-']
         self.assertExitWithSuccess(argv)
 
+
+    def test_get_version_uses_package_metadata(self):
+        with mock.patch('vint.linting.cli._get_distribution_version') as mocked_get_version:
+            mocked_get_version.return_value = '0.3.21'
+
+            self.assertEqual(CLI()._get_version(), '0.3.21')
+            self.assertEqual(mocked_get_version.call_args[0], ('vim-vint',))
+
+
+    def test_get_version_falls_back_to_test_mode_without_package_metadata(self):
+        with mock.patch('vint.linting.cli._get_distribution_version') as mocked_get_version:
+            mocked_get_version.return_value = None
+
+            self.assertEqual(CLI()._get_version(), 'test_mode')
+
+
 if __name__ == '__main__':
     unittest.main()
