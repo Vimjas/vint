@@ -1,7 +1,8 @@
 import unittest
 from vint.compat.unittest import mock
 
-from vint.linting.cli import start_cli
+from vint.linting.cli import start_cli, _build_formatter
+from vint.linting.formatter.github_formatter import GitHubFormatter
 from vint.bootstrap import import_all_policies
 
 
@@ -47,6 +48,16 @@ class TestCLI(unittest.TestCase):
     def test_start_with_invalid_file_path(self):
         argv = ['bin/vint', 'test/fixture/cli/invalid1.vim']
         self.assertExitWithFailure(argv)
+
+
+    def test_build_formatter_with_github_flag(self):
+        formatter = _build_formatter({
+            'cmdargs': {
+                'github': True,
+            },
+        })
+
+        self.assertIsInstance(formatter, GitHubFormatter)
 
 
     def test_start_with_both_calid_invalid_file_paths(self):

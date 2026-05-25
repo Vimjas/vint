@@ -132,7 +132,7 @@ And you can see all available options by using `--help`:
 
     $ vint --help
     usage: vint [-h] [-v] [-V] [-e] [-w] [-s] [-m MAX_VIOLATIONS] [-c]
-                [--no-color] [-j] [-t] [--enable-neovim] [-f FORMAT]
+                [--no-color] [-j] [-g] [-t] [--enable-neovim] [-f FORMAT]
                 [--stdin-display-name STDIN_DISPLAY_NAME]
                 [files [files ...]]
 
@@ -153,6 +153,7 @@ And you can see all available options by using `--help`:
       -c, --color           colorize output when possible
       --no-color            do not colorize output
       -j, --json            output json style
+      -g, --github          output GitHub Actions annotation style
       -t, --stat            output statistic info
       --enable-neovim       enable Neovim syntax
       -f FORMAT, --format FORMAT
