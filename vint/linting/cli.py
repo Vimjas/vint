@@ -22,6 +22,7 @@ from vint.linting.policy_set import PolicySet
 from vint.linting.formatter.abstract_formatter import AbstractFormatter
 from vint.linting.policy_registry import get_policy_classes
 from vint.linting.formatter.formatter import Formatter
+from vint.linting.formatter.github_formatter import GitHubFormatter
 from vint.linting.formatter.json_formatter import JSONFormatter
 from vint.linting.formatter.statistic_formatter import StatisticFormatter
 
@@ -101,6 +102,7 @@ def _build_arg_parser():
     parser.add_argument('-c', '--color', action='store_const', const=True, help='colorize output when possible')
     parser.add_argument('--no-color', action='store_const', const=True, help='do not colorize output')
     parser.add_argument('-j', '--json', action='store_const', const=True, help='output json style')
+    parser.add_argument('-g', '--github', action='store_const', const=True, help='output GitHub Actions annotation style')
     parser.add_argument('-t', '--stat', action='store_const', const=True, help='output statistic info')
     parser.add_argument('--enable-neovim', action='store_const', const=True, help='enable Neovim syntax')
     parser.add_argument('-f', '--format', help='set output format')
@@ -153,6 +155,8 @@ def _build_formatter(config_dict):  # type: (Dict[str, Any]) -> AbstractFormatte
     cmdargs = config_dict['cmdargs']
     if 'json' in cmdargs and cmdargs['json']:
         return JSONFormatter()
+    elif 'github' in cmdargs and cmdargs['github']:
+        return GitHubFormatter()
     elif 'stat' in cmdargs and cmdargs['stat']:
         return StatisticFormatter(config_dict)
     else:

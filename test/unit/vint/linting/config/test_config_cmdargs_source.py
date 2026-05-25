@@ -42,6 +42,24 @@ class TestConfigCmdargsSource(ConfigSourceAssertion, unittest.TestCase):
         self.assertConfigDict(config_source, expected_config_dict)
 
 
+    def test_get_config_dict_with_github_formatter(self):
+        env = {
+            'cmdargs': {
+                'github': True,
+            },
+        }
+
+        expected_config_dict = {
+            'cmdargs': {
+                'github': True,
+            },
+            'source_name': 'ConfigCmdargsSource',
+        }
+
+        config_source = self.initialize_config_source_with_env(ConfigCmdargsSource, env)
+        self.assertConfigDict(config_source, expected_config_dict)
+
+
     def test_get_config_dict_with_severity_style_problem(self):
         env = {
             'cmdargs': {

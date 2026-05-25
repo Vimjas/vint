@@ -5,6 +5,7 @@ cmdargs:
   stat: no
   color: no
   json: no
+  github: no
   env:
     neovim: no
   stdin_display_name: stdin
